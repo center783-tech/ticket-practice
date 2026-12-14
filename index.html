@@ -75,7 +75,6 @@
     padding: 18px 20px;
     font-size: 1.6rem;
     font-weight: 700;
-    cursor: pointer;
     min-height: 59px;
   }
   .ticket input {
@@ -200,11 +199,11 @@
   }
 
   function buildTickets() {
-    ticketsEl.querySelectorAll('label').forEach(function (n) { n.remove(); });
+    ticketsEl.querySelectorAll('.ticket').forEach(function (n) { n.remove(); });
     inputs = [];
     labels = [];
     for (var i = 1; i <= TICKET_COUNT; i++) {
-      var label = document.createElement('label');
+      var label = document.createElement('div');
       label.className = 'ticket';
       var input = document.createElement('input');
       input.type = 'checkbox';
