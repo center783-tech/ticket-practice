@@ -297,7 +297,6 @@
       setStatus('wait',
         '請等一等，現在還不能勾選' +
         '<span class="clock" aria-hidden="true">' + clockText(left) + '</span>' +
-        '<span class="count" aria-hidden="true">' + left + '</span>' +
         '<small>倒數 ' + left + ' 秒</small>');
       if (left <= 0) {
         clearInterval(timerId);
