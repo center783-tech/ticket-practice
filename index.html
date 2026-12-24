@@ -54,6 +54,13 @@
     line-height: 1.1;
     font-variant-numeric: tabular-nums;
   }
+  .clock {
+    display: block;
+    font-size: 3.4rem;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .04em;
+  }
   .status small { display: block; font-size: 1.1rem; font-weight: 400; margin-top: 4px; }
   .status .key {
     display: inline-block;
@@ -166,6 +173,18 @@
 
   var COUNT_SECONDS = 10;
   var TICKET_COUNT = 4;
+  // 模擬時鐘：從 08:59:50 開始走，倒數結束時剛好是 09:00:00
+  var CLOCK_START = 8 * 3600 + 59 * 60 + 50;
+
+  // 倒數剩 left 秒時，模擬時鐘顯示的時間（HH:MM:SS）
+  function clockText(left) {
+    var t = CLOCK_START + (COUNT_SECONDS - left);
+    var h = Math.floor(t / 3600);
+    var m = Math.floor((t % 3600) / 60);
+    var s = t % 60;
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    return pad(h) + ':' + pad(m) + ':' + pad(s);
+  }
 
   var statusEl = document.getElementById('status');
   var ticketsEl = document.getElementById('tickets');
@@ -277,6 +296,7 @@
       var left = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
       setStatus('wait',
         '請等一等，現在還不能勾選' +
+        '<span class="clock" aria-hidden="true">' + clockText(left) + '</span>' +
         '<span class="count" aria-hidden="true">' + left + '</span>' +
         '<small>倒數 ' + left + ' 秒</small>');
       if (left <= 0) {
@@ -292,6 +312,7 @@
     phase = 'refresh';
     saveState({ phase: 'refresh' });
     setStatus('refresh',
+      '<span class="clock">' + clockText(0) + '</span>' +
       '時間到了！<br>請按瀏覽器的「重新整理」' +
       '<small>電腦：網址列旁邊的圓圈箭頭 ⟳，或按鍵盤上的 <span class="key">F5</span><br>' +
       '手機：用手指從畫面最上方往下拉，或按瀏覽器選單裡的「重新整理」</small>');
